@@ -286,7 +286,7 @@ const extensions = {};
 const credits = [];
 
 for (const step of steps) {
-  if (step.flight) continue;
+  if (step.flight || step.skipNote) continue;
   const stem = getStepImageBasename(step);
   process.stdout.write(`→ ${stem} ... `);
   const source = await resolveSource(step.title);

@@ -38,7 +38,7 @@ const TITLE_TO_VISUAL = {
   "逛乐天免税店": "lotte-myeongdong.jpg",
   "逛新世界免税店": "shinsegae-main.jpg",
   "回酒店放衣服": "packing-suitcase.jpg",
-  "清溪川散步": "cheonggyecheon-winter.jpg",
+  "清溪川灯展（看天气）": "cheonggyecheon-winter.jpg",
   "周一热餐出发": "korean-hot-meal.jpg",
   "地铁前往国立中央博物馆": "seoul-metro.jpg",
   "国立中央博物馆": "national-museum-korea.jpg",
@@ -96,7 +96,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 for (const day of days) {
   for (const step of day.steps) {
-    if (step.flight) continue;
+    if (step.flight || step.skipNote) continue;
     const visual = TITLE_TO_VISUAL[step.title];
     if (!visual) throw new Error(`No visual for: ${step.title}`);
     const stem = getStepImageBasename(step);

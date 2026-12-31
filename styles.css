@@ -269,13 +269,15 @@ main,
 }
 
 .flight-info,
+.skip-note,
 .arrival-card {
   padding: 0.85rem;
   background: var(--accent-soft);
   color: var(--accent);
 }
 
-.flight-info {
+.flight-info,
+.skip-note {
   display: grid;
   gap: 0.25rem;
 }
@@ -332,6 +334,18 @@ main,
 
 .step-content p {
   margin: 0 0 0.75rem;
+}
+
+.step-stops {
+  padding-inline-start: 1.5rem;
+}
+
+.step-stops li {
+  margin-bottom: 0.75rem;
+}
+
+.step-stops a {
+  font-weight: 600;
 }
 
 .step-meta,

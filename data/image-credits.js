@@ -221,8 +221,8 @@ export const imageCredits = [
     "retrievedAt": "2026-11-23"
   },
   {
-    "stepId": "d3-759aae9e",
-    "localFile": "assets/images/D3-15-00–15-40-回酒店放下背包.jpg",
+    "stepId": "d3-657acd08",
+    "localFile": "assets/images/D3-17-10–18-00-回酒店放下背包.jpg",
     "title": "Hotel Kukdo / 乙支路 — 回酒店放下背包",
     "creator": "generated place visual",
     "license": "personal itinerary use",
@@ -231,9 +231,9 @@ export const imageCredits = [
     "retrievedAt": "2026-11-23"
   },
   {
-    "stepId": "d3-d9f2bc0c",
-    "localFile": "assets/images/D3-18-30–19-30-清溪川散步.jpg",
-    "title": "清溪川冬夜 — 清溪川散步",
+    "stepId": "d3-3326ab6f",
+    "localFile": "assets/images/D3-18-30–19-30-清溪川灯展（看天气）.jpg",
+    "title": "清溪川冬夜 — 清溪川灯展（看天气）",
     "creator": "generated place visual",
     "license": "personal itinerary use",
     "licenseUrl": "",
