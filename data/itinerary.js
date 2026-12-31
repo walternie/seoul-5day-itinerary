@@ -1,3 +1,8 @@
+const outbound = { number: "KE862", route: "PEK T2 → ICN T2", time: "17:30–20:25" };
+const inbound = { number: "KE861", route: "ICN T2 → PEK T2", time: "15:00–16:25" };
+const hotelAddress = "HOTEL KUKDO, 164 EULJIRO, JUNG-GU, SEOUL";
+const hotelPhone = "02-6466-1234";
+
 const rawDays = [
   {
     id: "D1",
@@ -5,31 +10,40 @@ const rawDays = [
     title: "北京 → 仁川 → Hotel Kukdo",
     hotel: "Hotel Kukdo",
     pace: "晚班进城",
-    summary: "OZ336 晚到仁川，AREX 普通经弘大换乘 2 号线到乙支路 4 街入住；只完成入境与补给。",
+    summary: "KE862 从首都 T2 出发。电子入境申报系统维护，登机前请截图保存第 3 步的纸质入境卡填法。入境后坐 AREX 普通列车，经弘大换乘 2 号线。",
     steps: [
       {
         time: "~14:30前",
-        title: "抵达北京首都机场T3",
-        detail: "值机托运；机场热餐。28寸托运、20寸按航司限额。",
-        mapQuery: "北京首都国际机场T3",
+        title: "抵达北京首都机场 T2",
+        detail: "出门前按大韩航空最新通知核对航站楼。值机托运后吃热餐，随身带笔和护照。",
+        flight: outbound,
+        mapQuery: "北京首都国际机场T2",
       },
       {
-        time: "17:30–20:30",
-        title: "OZ336 北京→仁川",
-        detail: "当地约 20:30 抵仁川 T2；日本/韩国比北京快 1 小时量级按机票核对。",
-        transport: "韩亚 OZ336",
+        time: outbound.time,
+        title: `${outbound.number} 北京→仁川`,
+        detail: "韩国比北京快 1 小时。机上向乘务员领取纸质入境卡，没领到可在仁川入境检查前领取。",
+        flight: outbound,
         mapQuery: "인천국제공항 T2",
       },
       {
         time: "20:30–22:00",
         title: "入境、取行李、T-money",
-        detail: "仁川 T2 入境取行李；T-money 就绪（Apple Pay 或实体）。Climate Card 不覆盖入境 AREX。",
+        detail: "递交护照和纸卡，取行李后在仁川 T2 到达厅便利店或 AREX 闸机外充值机，给已有的实体 T-money 现金充 ₩11,000（₩10,000 + ₩1,000）。另一人的 Apple Pay T-money 已充值，确认余额至少 ₩10,700 即可。",
+        arrivalCard: [
+          ["韩国住址 · Address in Korea", hotelAddress],
+          ["酒店电话 · Tel", hotelPhone],
+          ["韩文地址（备查）", "서울특별시 중구 을지로 164, 호텔국도"],
+          ["入境目的 · Purpose of Visit", "Tour → Individual Travel（自由行）"],
+          ["入境日期 / 航班 / 出发地（如需）", `20270101 · ${outbound.number} · BEIJING`],
+          ["离境日期 / 航班（航班选填）", `20270105 · ${inbound.number}`],
+        ],
         mapQuery: "인천공항 T2",
       },
       {
         time: "22:00–23:50",
         title: "AREX 普通→弘大→2号线",
-        detail: "刷 T-money 坐 AREX 普通（勿 Express）；弘大站内换乘 2 号线不出闸，往乙支路 4 街。",
+        detail: "一人刷手机、一人刷实体 T-money，坐 AREX 普通列车（勿坐 Express）。弘大入口站内换乘 2 号线，不出闸。到乙支路 4 街按 Naver Map 估算每人 ₩5,350。",
         transport: "AREX 普通 + 2号线",
         mapQuery: "홍대입구역 AREX",
       },
@@ -49,7 +63,7 @@ const rawDays = [
     ],
     notes: [
       "入住 4 晚：Hotel Kukdo（明洞／乙支路），通常不含早餐。",
-      "首日 AREX 用 T-money；气候卡建议 D2 白天充 3 日×2。",
+      "D2–D4 用 3 日气候卡。T-money 只用于 D1、D5 机场往返，按同价估算每人 ₩10,700，实体卡预计余 ₩300。",
     ],
   },
   {
@@ -63,7 +77,7 @@ const rawDays = [
       {
         time: "08:30–09:15",
         title: "酒店热餐与充气候卡",
-        detail: "乙支路 4 街一带热餐；充气候卡 3 日 ×2（盖 D2–D4）。素颜出门。护照放随身包，晚上百货返点要用。",
+        detail: "早餐后从酒店步行到乙支路 4 街站（을지로4가），在 2 号线站厅的新型交通卡售卡机买两张实体气候卡（기후동행카드），每张充 3 日券。卡费 ₩3,000 + 票价 ₩10,000，两人共 ₩26,000（不含境外卡手续费）。素颜出门，带护照办百货返点。",
         meal: "热餐",
         mapQuery: "을지로4가",
       },
@@ -294,10 +308,10 @@ const rawDays = [
   {
     id: "D5",
     date: "1月5日 周二",
-    title: "退房 → AREX → OZ335 回京",
+    title: "退房 → AREX → KE861 回京",
     hotel: "返程",
     pace: "稳妥转场",
-    summary: "退房后乙支路 4 街刷 T-money，2 号线经弘大转 AREX 普通，OZ335 飞回北京首都。",
+    summary: "退房后乙支路 4 街刷 T-money，2 号线经弘大转 AREX 普通，KE861 飞回北京首都。",
     steps: [
       {
         time: "07:30–09:30",
@@ -308,7 +322,7 @@ const rawDays = [
       {
         time: "09:45–10:15",
         title: "乙支路4街进站",
-        detail: "刷 T-money 进站；预留找站台时间。",
+        detail: "气候卡已过期。进站前确认手机和实体 T-money 各有至少 ₩5,350，再分别刷卡进站。",
         transport: "地铁",
         mapQuery: "을지로4가역",
       },
@@ -322,19 +336,19 @@ const rawDays = [
       {
         time: "12:00前",
         title: "值机、托运、安检",
-        detail: "OZ335；退税与购物压缩，优先安检与登机口。",
+        detail: "KE861；退税与购物压缩，优先安检与登机口。",
         mapQuery: "인천공항 출국",
       },
       {
-        time: "15:00–16:25",
-        title: "OZ335 仁川→北京",
-        detail: "以机票实际时刻为准；抵达北京首都后自行回家程。",
-        transport: "韩亚 OZ335",
+        time: inbound.time,
+        title: `${inbound.number} 仁川→北京`,
+        detail: "抵达北京首都 T2，时刻和航站楼以航司最新通知为准。",
+        flight: inbound,
         mapQuery: "北京首都国际机场",
       },
     ],
     notes: [
-      "出发前一日再核对 OZ335 时刻与航站楼（T2）。",
+      "出发前一日再核对 KE861 时刻与航站楼（T2）。",
       "严重延误：取消一切购物，只保退房 → 弘大 → AREX → 值机。",
     ],
   },
@@ -365,20 +379,20 @@ export const days = rawDays.map((day) => ({
 
 export const confirmedBookings = [
   {
-    id: "flight-oz336",
+    id: "flight-ke862",
     date: "1/1",
     category: "机票",
-    title: "OZ336 北京→仁川",
+    title: `${outbound.number} 北京→仁川`,
     status: "已购票",
-    details: ["北京首都 T3 → 仁川 T2", "当地约 17:30–20:30（以机票为准）"],
+    details: ["北京首都 T2 → 仁川 T2", `当地 ${outbound.time}（以机票为准）`],
   },
   {
-    id: "flight-oz335",
+    id: "flight-ke861",
     date: "1/5",
     category: "机票",
-    title: "OZ335 仁川→北京",
+    title: `${inbound.number} 仁川→北京`,
     status: "已购票",
-    details: ["仁川 T2 → 北京首都", "当地约 15:00–16:25（以机票为准）"],
+    details: ["仁川 T2 → 北京首都 T2", `当地 ${inbound.time}（以机票为准）`],
   },
   {
     id: "hotel-kukdo",
@@ -386,13 +400,13 @@ export const confirmedBookings = [
     category: "酒店",
     title: "Hotel Kukdo × 4 晚",
     status: "已确认",
-    details: ["明洞／乙支路；通常不含早餐", "乙支路 4 街站 9／10 出口步行约 1 分钟"],
+    details: [hotelAddress, hotelPhone, "明洞／乙支路；通常不含早餐", "乙支路 4 街站 9／10 出口步行约 1 分钟"],
   },
 ];
 
 export const bookingRows = [
-  ["出发前", "Climate Card 3日×2", "D2 早上充值，盖 D2–D4 地铁；D1／D5 AREX 用 T-money", "高"],
-  ["出发前", "T-money（Apple Pay）", "Visa 地铁弱；入境 AREX 与 D5 回机场依赖 T-money", "高"],
+  ["1/2 早上", "购买气候卡并充 3 日券 ×2", "乙支路 4 街站 2 号线新型售卡机，含卡费共 ₩26,000。充值当天生效，覆盖 1/2–1/4。", "高"],
+  ["出发前", "T-money 机场往返", "备 ₩10,000 和 ₩1,000 纸币各一张，D1 给实体卡充 ₩11,000。Apple Pay 已充值，核对余额至少 ₩10,700。", "高"],
   ["出发前", "明洞色彩测试 10:00", "1/2 两人，店还没定。素颜先色彩再化妆。出门晚于 15:00 则景福宫改周一上午", "高"],
   ["1/2", "景福宫", "周六下午入场，最晚 16:00；冬季 17:00 闭馆。不要改到周二", "中"],
   ["1/3", "圣水买户外背包", "纛岛站 5 号出口，每天 10:00–19:00。没码再周一去钟路 5 街，平日到 20:30", "中"],
@@ -400,7 +414,7 @@ export const bookingRows = [
   ["1/2傍晚", "新世界 LV 烫印", "本馆 1 层。先问能否做、费用和取件日。取件必须在 1/5 上午前；当天取不了或赶不上就不要交", "低"],
   ["1/3", "首尔林 SM 店", "KWANGYA@SEOUL，地下 1 层，免费。出发前看 @kwangya_seoul 有没有想买的专辑", "低"],
   ["1/4", "国立中央博物馆", "周一开馆 09:30–17:30；庭院到 22:00，用来远看南山塔", "中"],
-  ["出发前7天", "航班与航站楼复核", "OZ336／OZ335、仁川 T2、首都 T3", "高"],
+  ["出发前", "航班与航站楼复核", "大韩航空 KE862／KE861，首都和仁川均为 T2，以最新机票为准。", "高"],
 ];
 
 export const fallbackRows = [
@@ -416,6 +430,6 @@ export const fallbackRows = [
 export const hotelSummary = [{ days: "D1–D4", hotel: "Hotel Kukdo（乙支路／明洞）" }];
 
 export const flightSummary = [
-  { flight: "OZ336", route: "北京首都 → 仁川 T2（约 17:30–20:30）" },
-  { flight: "OZ335", route: "仁川 T2 → 北京首都（约 15:00–16:25）" },
+  { flight: outbound.number, route: `北京首都 T2 → 仁川 T2（${outbound.time}）` },
+  { flight: inbound.number, route: `仁川 T2 → 北京首都 T2（${inbound.time}）` },
 ];

@@ -15,8 +15,6 @@ const creditsPath = resolve(root, "data", "image-credits.js");
 
 /** Map step title → generated visual key (must match place). */
 const TITLE_TO_VISUAL = {
-  "抵达北京首都机场T3": "pek-t3.jpg",
-  "OZ336 北京→仁川": "asiana-oz.jpg",
   "入境、取行李、T-money": "icn-t2-arrival.jpg",
   "AREX 普通→弘大→2号线": "arex-train.jpg",
   "步行至 Hotel Kukdo": "hotel-kukdo.jpg",
@@ -53,12 +51,9 @@ const TITLE_TO_VISUAL = {
   "乙支路4街进站": "euljiro-station.jpg",
   "2号线→弘大→AREX普通": "arex-train.jpg",
   "值机、托运、安检": "icn-departure.jpg",
-  "OZ335 仁川→北京": "asiana-oz.jpg",
 };
 
 const VISUAL_NOTE = {
-  "pek-t3.jpg": "北京首都机场 T3",
-  "asiana-oz.jpg": "韩亚客机 / 仁川机坪",
   "icn-t2-arrival.jpg": "仁川 T2 到达厅",
   "arex-train.jpg": "AREX 机场铁路",
   "hotel-kukdo.jpg": "Hotel Kukdo / 乙支路",
@@ -101,6 +96,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 for (const day of days) {
   for (const step of day.steps) {
+    if (step.flight) continue;
     const visual = TITLE_TO_VISUAL[step.title];
     if (!visual) throw new Error(`No visual for: ${step.title}`);
     const stem = getStepImageBasename(step);

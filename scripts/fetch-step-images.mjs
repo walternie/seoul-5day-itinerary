@@ -16,16 +16,6 @@ const creditsPath = resolve(root, "data", "image-credits.js");
 
 /** @type {Record<string, { file?: string, search: string, note: string }>} */
 const STEP_SOURCES = {
-  "抵达北京首都机场T3": {
-    file: "Beijing Capital International Airport Terminal 3.jpg",
-    search: "Beijing Capital International Airport Terminal 3",
-    note: "首都机场 T3",
-  },
-  "OZ336 北京→仁川": {
-    file: "Asiana Airlines Airbus A350-900 HL8078 ICN 2018-07-28.jpg",
-    search: "Asiana Airlines aircraft Incheon",
-    note: "韩亚客机",
-  },
   "入境、取行李、T-money": {
     file: "Incheon International Airport Terminal 2 Arrival Hall.jpg",
     search: "Incheon International Airport Terminal 2",
@@ -186,11 +176,6 @@ const STEP_SOURCES = {
     search: "Incheon Airport Terminal 2 departure",
     note: "仁川值机大厅",
   },
-  "OZ335 仁川→北京": {
-    file: "Asiana Airlines Boeing 777.jpg",
-    search: "Asiana Airlines plane takeoff",
-    note: "返程客机",
-  },
 };
 
 const UA =
@@ -301,6 +286,7 @@ const extensions = {};
 const credits = [];
 
 for (const step of steps) {
+  if (step.flight) continue;
   const stem = getStepImageBasename(step);
   process.stdout.write(`→ ${stem} ... `);
   const source = await resolveSource(step.title);

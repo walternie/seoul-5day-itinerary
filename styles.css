@@ -268,6 +268,53 @@ main,
   margin: 0;
 }
 
+.flight-info,
+.arrival-card {
+  padding: 0.85rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.flight-info {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.flight-info strong {
+  font-size: 1.25rem;
+}
+
+.arrival-card {
+  margin-bottom: 0.85rem;
+  scroll-margin-top: 6.5rem;
+  break-inside: avoid;
+  line-height: 1.35;
+}
+
+@media (max-width: 30rem) {
+  .arrival-card {
+    margin-inline: -1rem;
+    padding: 0.75rem;
+  }
+}
+
+.arrival-card h4,
+.arrival-card dl {
+  margin: 0 0 0.55rem;
+}
+
+.arrival-card dt {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+}
+
+.arrival-card dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 .step-media--placeholder .step-placeholder {
   aspect-ratio: 16 / 9;
   width: 100%;

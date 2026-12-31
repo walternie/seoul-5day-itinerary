@@ -51,7 +51,7 @@ dayTabs.addEventListener("click", (event) => {
 async function sharePage() {
   const data = {
     title: document.title,
-    text: "首尔五日旅行路书 · Hotel Kukdo · OZ336／OZ335",
+    text: "首尔五日旅行路书 · Hotel Kukdo · KE862／KE861",
     url: window.location.href,
   };
 
